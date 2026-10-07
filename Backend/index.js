@@ -50,10 +50,9 @@ app.use("/api/orders",orderRoutes)
 app.use("/api/analytics",analyticsroutes)
 
 app.use(express.static(path.join(__dirname, "../frontend/build")));
-app.get("*", (req, res) => {
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/build", "index.html"));
 });
-
 
 app.listen(process.env.PORT || 8000,()=>{
     console.log("server is running on port 3000")
