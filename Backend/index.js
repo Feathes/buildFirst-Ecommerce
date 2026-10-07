@@ -7,6 +7,11 @@ import productRoutes from "./src/routes/product.routes.js"
 import orderRoutes from "./src/routes/order.routes.js"
 import analyticsroutes from "./src/routes/anylytics.routes.js"
 import cartRoutes from "./src/routes/cart.routes.js"
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 
 
