@@ -39,9 +39,6 @@ app.use(cookieParser())
 app.use(express.urlencoded({extended:true}))
 
 
-app.get("/",(req,res)=>{
-    res.send("working website")
-})
 
 app.use("/api/auth",authRoutes)
 app.use("/api/products",productRoutes)
