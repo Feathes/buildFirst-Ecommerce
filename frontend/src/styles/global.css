@@ -1,0 +1,22 @@
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  background: #151a23;
+  border: 1px solid #232a36;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.back-btn:hover {
+  background: #1b212c;
+  border-color: #3b4454;
+}
+
+.back-btn svg { transition: transform 0.15s ease; }
+.back-btn:hover svg { transform: translateX(-2px); }

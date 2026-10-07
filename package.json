@@ -1,0 +1,23 @@
+{
+  "name": "shopnest-fullstack",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "juned",
+    "ansari"
+  ],
+  "author": "juned ansari",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+  "install-all": "cd Backend && npm install && cd ../frontend && npm install",
+  "build": "npm run install-all && cd frontend && npm run build",
+  "start": "cd Backend && node index.js",
+  "dev:server": "cd Backend && npm run dev",
+  "dev:client": "cd frontend && npm start",
+  "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\""
+},
+  "dependencies": {
+    "concurrently": "^10.0.5"
+  }
+}
