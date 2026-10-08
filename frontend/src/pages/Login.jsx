@@ -10,7 +10,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const [loginerror, setloginError] = useState(second)
+  const [loginerror, setloginError] = useState("")
 
   const handleSubmit = async (e) => {
     e.preventDefault();
