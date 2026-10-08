@@ -10,10 +10,15 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const [loginerror, setloginError] = useState(second)
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const success = await handleLogin(email, password); 
+    if(!success){
+      setloginError(error || "user and psswrod is incoorecct")
+
+    }
 
     if (success) {
       navigate("/"); // Redirect to home page after successful login
@@ -24,7 +29,7 @@ export default function Login() {
 
   return (
 
-    
+
     <div className="auth">
       <form className="card" onSubmit={handleSubmit}>
         <h1>Welcome back</h1>
