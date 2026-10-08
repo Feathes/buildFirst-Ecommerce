@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function Login() {
 
-  const { handleLogin, loading } = useAuth();
+  const { handleLogin, loading,error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
@@ -23,6 +23,8 @@ export default function Login() {
 
 
   return (
+
+    
     <div className="auth">
       <form className="card" onSubmit={handleSubmit}>
         <h1>Welcome back</h1>
@@ -30,6 +32,8 @@ export default function Login() {
 
         <input className="input" type="email" name="email" onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
         <input className="input" type="password" name="password" onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+
+        {error && <p className="error">{error}</p>}
 
         <button className="btn" type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
