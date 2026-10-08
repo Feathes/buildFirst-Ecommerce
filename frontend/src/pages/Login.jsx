@@ -21,7 +21,9 @@ export default function Login() {
     }
 
     if (success) {
-      navigate("/"); // Redirect to home page after successful login
+      navigate("/"); 
+        setloginError("")
+      // Redirect to home page after successful login
     } 
   }
 
