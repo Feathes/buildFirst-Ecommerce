@@ -74,8 +74,9 @@ const createOrder = async (req, res) => {
 
     // 7. stock kam, cart khali
     for (const i of items) {
-      await Product.findByIdAndUpdate(i.productId, { $inc: { stock: -i.quantity } });
-    }
+  const qty = Number(i.quantity);
+  await Product.findByIdAndUpdate(i.productId, { $inc: { stock: -qty } });
+}
     cart.items = [];
     await cart.save();
 
