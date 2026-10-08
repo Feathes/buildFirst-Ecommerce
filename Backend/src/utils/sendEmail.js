@@ -1,4 +1,4 @@
-export async function sendEmail({ to, subject, html }) {
+const sendEmail= async function ({ to, subject, html }) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
@@ -15,3 +15,5 @@ export async function sendEmail({ to, subject, html }) {
   });
   if (!res.ok) throw new Error(`Email failed: ${res.status} ${await res.text()}`);
 }
+
+export default sendEmail

@@ -1,6 +1,6 @@
 import User from "../models/user.model.js"
 import jwt from "jsonwebtoken"
-import {sendEmail} from "../utils/sendEmail.js"
+import sendEmail from "../utils/sendEmail.js"
 import bcrypt from "bcryptjs"
 
 const generateToken=(id)=>{
