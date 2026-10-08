@@ -1,4 +1,4 @@
-const sendEmail= async function ({ to, subject, html }) {
+export const sendEmail = async (to, subject, message) => {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
@@ -10,10 +10,17 @@ const sendEmail= async function ({ to, subject, html }) {
       sender: { name: "Shopnest", email: process.env.EMAIL_FROM },
       to: [{ email: to }],
       subject,
-      htmlContent: html,
+      textContent: message,
     }),
   });
-  if (!res.ok) throw new Error(`Email failed: ${res.status} ${await res.text()}`);
-}
 
-export default sendEmail
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok) {
+    throw new Error(`Brevo error ${res.status}: ${JSON.stringify(data)}`);
+  }
+
+  return data;
+};
+
+export default sendEmail;
