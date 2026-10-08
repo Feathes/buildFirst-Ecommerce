@@ -8,7 +8,7 @@ export default function Logo() {
         <path d="M10 13h12l-1 11H11L10 13z" stroke="#0d1017" strokeWidth="2" strokeLinejoin="round" />
         <path d="M13 13v-1a3 3 0 016 0v1" stroke="#0d1017" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span>Shop<em>nest</em></span>
+      <span>Build<em>first</em></span>
     </Link>
   );
 }
