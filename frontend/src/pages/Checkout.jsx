@@ -20,7 +20,7 @@ const loadRazorpay = () =>
   });
 
 export default function Checkout() {
-  const { items, total: subtotal, refresh,clear } = useCart();
+  const { items, total: subtotal, refresh } = useCart();
   const navigate = useNavigate();
 
   const [address, setAddress] = useState({
@@ -66,7 +66,6 @@ export default function Checkout() {
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
             });
-            await clear()
             await refresh();          // cart ab khali hai
             navigate("/orders");
           } catch (err) {
