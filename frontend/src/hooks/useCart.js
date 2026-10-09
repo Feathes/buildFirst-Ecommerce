@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext.jsx";
-import { addToCart, updateCartItem, removeFromCart } from "../services/cart.api.js";
+import { addToCart, updateCartItem, removeFromCart,getCart } from "../services/cart.api.js";
 
 export const useCart = () => {
   const { cart, setCart, loading, setLoading, error, setError } = useContext(CartContext);
