@@ -67,7 +67,7 @@ export default function Checkout() {
               razorpay_signature: response.razorpay_signature,
             });
             await refresh();          // cart ab khali hai
-            navigate("/orders");
+            navigate("/orders");  
           } catch (err) {
             console.log()
             setError(err.message || "Payment hua, par order nahi bana. Support se sampark karo.");
