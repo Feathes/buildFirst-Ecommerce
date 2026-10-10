@@ -1,180 +1,71 @@
-.admin {
-  max-width: 1000px;
-  margin: 32px auto;
-  padding: 0 20px;
-  color: #e5e7eb;
-}
+.admin { max-width: 1000px; margin: 32px auto; padding: 0 20px; color: var(--text); }
 
-.admin__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.admin__header h1 {
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin: 0;
-}
+.admin__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.admin__header h1 { font-size: 1.6rem; font-weight: 600; margin: 0; }
 
 .admin__count {
-  font-size: 0.85rem;
-  color: #9ca3af;
-  background: #151a23;
-  border: 1px solid #232a36;
-  padding: 4px 12px;
-  border-radius: 999px;
+  font-size: 0.85rem; color: var(--muted); padding: 4px 14px;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 999px;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
 }
 
 /* Table container */
 .admin__table-wrap {
-  background: #0f131a;
-  border: 1px solid #232a36;
-  border-radius: 12px;
-  overflow-x: auto;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; overflow-x: auto;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
-
-.admin__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-}
-
+.admin__table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .admin__table th {
-  text-align: left;
-  padding: 14px 18px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #9ca3af;
-  background: #151a23;
-  border-bottom: 1px solid #232a36;
+  text-align: left; padding: 14px 18px; font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  background: rgba(255,255,255,0.06); border-bottom: 1px solid var(--glass-line);
 }
-
-.admin__table td {
-  padding: 14px 18px;
-  border-bottom: 1px solid #1b212c;
-}
-
-.admin__table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.admin__table tbody tr {
-  transition: background 0.15s ease;
-}
-
-.admin__table tbody tr:hover {
-  background: #151a23;
-}
+.admin__table td { padding: 14px 18px; border-bottom: 1px solid var(--glass-line); }
+.admin__table tbody tr:last-child td { border-bottom: none; }
+.admin__table tbody tr { transition: background 0.15s ease; }
+.admin__table tbody tr:hover { background: rgba(255,255,255,0.07); }
 
 /* Badges */
 .badge {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: capitalize;
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; text-transform: capitalize;
+  border: 1px solid rgba(255,255,255,0.12);
 }
-
-.badge--admin { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
-.badge--user  { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
-.badge--yes   { background: rgba(34, 197, 94, 0.15);  color: #4ade80; }
-.badge--no    { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.badge--admin { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+.badge--user  { background: rgba(148, 163, 184, 0.20); color: #dbe3ee; }
+.badge--yes   { background: rgba(34, 197, 94, 0.20);  color: #6ee7a0; }
+.badge--no    { background: rgba(245, 158, 11, 0.20); color: #fcd34d; }
 
 /* Loading / error / empty */
-.admin__status {
-  text-align: center;
-  padding: 40px 20px;
-  color: #9ca3af;
-}
-
-.admin__status--error {
-  color: #f87171;
-}
+.admin__status { text-align: center; padding: 40px 20px; color: var(--muted); }
+.admin__status--error { color: var(--danger); }
 
 /* Mobile: table ko cards bana do */
 @media (max-width: 640px) {
-  .admin__table thead {
-    display: none;
-  }
-
-  .admin__table,
-  .admin__table tbody,
-  .admin__table tr,
-  .admin__table td {
-    display: block;
-    width: 100%;
-  }
-
-  .admin__table tr {
-    padding: 12px 0;
-    border-bottom: 1px solid #232a36;
-  }
-
-  .admin__table td {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 18px;
-    border: none;
-  }
-
-  .admin__table td::before {
-    content: attr(data-label);
-    color: #9ca3af;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-  }
+  .admin__table thead { display: none; }
+  .admin__table, .admin__table tbody, .admin__table tr, .admin__table td { display: block; width: 100%; }
+  .admin__table tr { padding: 12px 0; border-bottom: 1px solid var(--glass-line); }
+  .admin__table td { display: flex; justify-content: space-between; padding: 8px 18px; border: none; }
+  .admin__table td::before { content: attr(data-label); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
 }
 
-
-
-
-.admin__title {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
+.admin__title { display: flex; align-items: center; gap: 16px; }
 
 .admin__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #e5e7eb;
-  background: #151a23;
-  border: 1px solid #232a36;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  font-size: 0.85rem; font-weight: 500; color: var(--text);
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 999px;
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease;
 }
-
-.admin__back:hover {
-  background: #1b212c;
-  border-color: #3b4454;
-}
-
-.admin__back:hover svg {
-  transform: translateX(-2px);
-}
-
-.admin__back svg {
-  transition: transform 0.15s ease;
-}
+.admin__back:hover { background: var(--glass-hover); border-color: var(--glass-border-hover); }
+.admin__back:hover svg { transform: translateX(-2px); }
+.admin__back svg { transition: transform 0.15s ease; }
 
 /* Error state mein button ke upar thoda gap */
-.admin__status .admin__back {
-  margin-top: 12px;
-}
+.admin__status .admin__back { margin-top: 12px; }
 
 @media (max-width: 640px) {
-  .admin__header {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .admin__header { flex-wrap: wrap; gap: 12px; }
 }
