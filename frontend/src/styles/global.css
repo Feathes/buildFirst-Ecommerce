@@ -1,28 +1,35 @@
 /* =========================================================
-   GLOBAL — glassmorphism tokens + background
+   GLOBAL — glassmorphism tokens + background (warm light theme)
    Isko app mein sabse pehle import karo (main.jsx mein)
+   Palette:
+   --text #080707 | --background #f7f4f3 | --primary #ad7658
+   --secondary #ddb39c | --accent #dd8a5e
    ========================================================= */
 :root {
-  --text: #f4f2ff;
-  --muted: rgba(232, 228, 255, 0.66);
-  --faint: rgba(232, 228, 255, 0.42);
+  --text: #080707;
+  --background: #f7f4f3;
+  --primary: #ad7658;
+  --secondary: #ddb39c;
+  --accent: #dd8a5e;
 
-  --glass: rgba(255, 255, 255, 0.07);
-  --glass-hover: rgba(255, 255, 255, 0.12);
-  --glass-strong: rgba(255, 255, 255, 0.12);
-  --glass-input: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-border-hover: rgba(255, 255, 255, 0.32);
-  --glass-line: rgba(255, 255, 255, 0.10);
-  --glass-blur: blur(18px) saturate(160%);
-  --glass-shadow: 0 8px 32px rgba(8, 4, 30, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --menu-bg: rgba(28, 20, 62, 0.88);
+  --muted: rgba(8, 7, 7, 0.62);
+  --faint: rgba(8, 7, 7, 0.42);
 
-  --accent: #a78bfa;
-  --accent-grad: linear-gradient(135deg, #8b5cf6, #3b82f6);
-  --danger: #ff8a95;
-  --success: #4ade80;
-  --warn: #fbbf24;
+  --glass: rgba(255, 255, 255, 0.38);
+  --glass-hover: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.52);
+  --glass-input: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-border-hover: rgba(173, 118, 88, 0.55);
+  --glass-line: rgba(173, 118, 88, 0.22);
+  --glass-blur: blur(18px) saturate(150%);
+  --glass-shadow: 0 8px 32px rgba(120, 80, 55, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --menu-bg: rgba(250, 246, 244, 0.92);
+
+  --accent-grad: linear-gradient(135deg, #ad7658, #dd8a5e);
+  --danger: #b3261e;
+  --success: #1f7a43;
+  --warn: #8a5a00;
 }
 
 html { min-height: 100%; }
@@ -32,16 +39,17 @@ body {
   min-height: 100vh;
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.75) 0, transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.65) 0, transparent 40%),
-    radial-gradient(circle at 75% 88%, rgba(219, 39, 119, 0.50) 0, transparent 40%),
-    radial-gradient(circle at 20% 85%, rgba(6, 182, 212, 0.35) 0, transparent 38%),
-    linear-gradient(135deg, #0f0c29 0%, #1a1040 50%, #0b1a3a 100%);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(221, 179, 156, 0.95) 0, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(221, 138, 94, 0.55) 0, transparent 40%),
+    radial-gradient(circle at 75% 88%, rgba(173, 118, 88, 0.45) 0, transparent 42%),
+    radial-gradient(circle at 20% 85%, rgba(221, 179, 156, 0.65) 0, transparent 40%),
+    linear-gradient(135deg, #f7f4f3 0%, #f3e8e1 50%, #f7f4f3 100%);
   background-attachment: fixed;
 }
 
-::selection { background: rgba(167, 139, 250, 0.45); }
+::selection { background: rgba(221, 138, 94, 0.4); }
 
 /* Back button (glass pill) */
 .back-btn {
@@ -65,5 +73,4 @@ body {
 .back-btn svg { transition: transform 0.15s ease; }
 .back-btn:hover svg { transform: translateX(-2px); }
 
-/* Custom scrollbar */
-* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(173, 118, 88, 0.45) transparent; }

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
+import "./styles/global.css";
 import MainLayout from './components/MainLayout'
 import Home from './pages/Home'
 import Login from './pages/Login'

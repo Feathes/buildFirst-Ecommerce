@@ -17,7 +17,7 @@
 }
 .nav-link:hover { color: var(--text); background: var(--glass-hover); }
 .nav-link--active {
-  color: #fff;
+  color: var(--text);
   background: var(--glass-strong);
   border-color: var(--glass-border);
 }
@@ -38,7 +38,7 @@
   border-radius: 16px;
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: 0 16px 40px rgba(5, 2, 25, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(120,80,55,0.28), inset 0 1px 0 rgba(255,255,255,0.52);
   z-index: 50;
   animation: dropIn 0.12s ease;
 }
@@ -94,10 +94,10 @@
   place-items: center;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   background: var(--accent-grad);
   border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.80);
 }
 .avatar-btn__name { font-size: 0.86rem; }
 
